@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% block title %}{{ project.title }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div>
+    <h2><i class="bi bi-folder-fill text-primary"></i> {{ project.title }}</h2>
+    <p class="text-muted">{{ project.description }}</p>
+    <small class="text-muted">
+      Créé par <strong>{{ project.created_by.username }}</strong> le {{ project.created_at|date:"d/m/Y" }}
+    </small>
+  </div>
+  {% if is_creator %}
+  <div class="d-flex gap-2">
+    <a href="{% url 'projects:edit' project.pk %}" class="btn btn-outline-secondary btn-sm">
+      <i class="bi bi-pencil"></i> Modifier
+    </a>
+    <a href="{% url 'projects:delete' project.pk %}" class="btn btn-outline-danger btn-sm">
+      <i class="bi bi-trash"></i> Supprimer
+    </a>
+  </div>
+  {% endif %}
+</div>
+
+<div class="row">
+  <!-- Tâches -->
+  <div class="col-md-9">
+    <div class="card shadow-sm mb-3">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="bi bi-list-task"></i> Tâches</h5>
+        {% if is_creator %}
+        <a href="{% url 'tasks:create' project.pk %}" class="btn btn-primary btn-sm">
+          <i class="bi bi-plus"></i> Ajouter
+        </a>
+        {% endif %}
+      </div>
+      <!-- Filtres -->
+      <div class="card-body border-bottom py-2">
+        <form method="get" class="row g-2 align-items-center">
+          <div class="col-auto">
+            <select name="status" class="form-select form-select-sm">
+              <option value="">Tous les statuts</option>
+              <option value="todo" {% if status_filter == 'todo' %}selected{% endif %}>À faire</option>
+              <option value="in_progress" {% if status_filter == 'in_progress' %}selected{% endif %}>En cours</option>
+              <option value="done" {% if status_filter == 'done' %}selected{% endif %}>Terminé</option>
+            </select>
+          </div>
+          <div class="col-auto">
+            <select name="user" class="form-select form-select-sm">
+              <option value="">Tous les membres</option>
+              {% for m in members %}
+              <option value="{{ m.pk }}" {% if user_filter == m.pk|stringformat:'i' %}selected{% endif %}>
+                {{ m.username }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-auto">
+            <button class="btn btn-outline-primary btn-sm" type="submit">
+              <i class="bi bi-funnel"></i> Filtrer
+            </button>
+            <a href="{% url 'projects:detail' project.pk %}" class="btn btn-outline-secondary btn-sm">
+              <i class="bi bi-x"></i> Réinitialiser
+            </a>
+          </div>
+        </form>
+      </div>
+      <!-- Liste des tâches -->
+      <div class="list-group list-group-flush">
+        {% for task in tasks %}
+        <div class="list-group-item">
+          <div class="d-flex justify-content-between align-items-start">
+            <div class="flex-grow-1">
+              <h6 class="mb-1">
+                {% if task.status == 'done' %}
+                  <i class="bi bi-check-circle-fill text-success"></i>
+                {% elif task.status == 'in_progress' %}
+                  <i class="bi bi-clock-fill text-warning"></i>
+                {% else %}
+                  <i class="bi bi-circle text-secondary"></i>
+                {% endif %}
+                {{ task.title }}
+              </h6>
+              <small class="text-muted">{{ task.description|truncatechars:60 }}</small>
+              <div class="mt-1">
+                <span class="badge
+                  {% if task.status == 'done' %}bg-success
+                  {% elif task.status == 'in_progress' %}bg-warning text-dark
+                  {% else %}bg-secondary{% endif %}">
+                  {{ task.get_status_display }}
+                </span>
+                <small class="text-muted ms-2">
+                  <i class="bi bi-calendar"></i> {{ task.deadline|date:"d/m/Y" }}
+                </small>
+                {% if task.assigned_to %}
+                <small class="text-muted ms-2">
+                  <i class="bi bi-person"></i> {{ task.assigned_to.username }}
+                </small>
+                {% endif %}
+              </div>
+            </div>
+            <div class="d-flex gap-1">
+              {% if is_creator or task.assigned_to == request.user %}
+              <a href="{% url 'tasks:edit' task.pk %}" class="btn btn-sm btn-outline-secondary">
+                <i class="bi bi-pencil"></i>
+              </a>
+              {% endif %}
+              {% if is_creator %}
+              <a href="{% url 'tasks:delete' task.pk %}" class="btn btn-sm btn-outline-danger">
+                <i class="bi bi-trash"></i>
+              </a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        {% empty %}
+        <div class="list-group-item text-center text-muted py-4">
+          <i class="bi bi-inbox"></i> Aucune tâche trouvée.
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Membres -->
+  <div class="col-md-3">
+    <div class="card shadow-sm">
+      <div class="card-header"><h6 class="mb-0"><i class="bi bi-people"></i> Membres</h6></div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <i class="bi bi-person-fill text-primary"></i>
+            {{ project.created_by.username }}
+          </div>
+          <span class="badge bg-primary">Créateur</span>
+        </li>
+        {% for member in project.members.all %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <i class="bi bi-person text-secondary"></i> {{ member.username }}
+            <br>
+            <small class="text-muted">{{ member.get_role_display }}</small>
+          </div>
+          {% if is_creator %}
+          <a href="{% url 'projects:remove_member' project.pk member.pk %}"
+             class="btn btn-sm btn-outline-danger"
+             onclick="return confirm('Retirer ce membre ?')">
+            <i class="bi bi-x"></i>
+          </a>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% if is_creator %}
+      <div class="card-footer">
+        <form method="post" action="{% url 'projects:add_member' project.pk %}">
+          {% csrf_token %}
+          {{ add_member_form.user }}
+          <button type="submit" class="btn btn-outline-primary btn-sm w-100 mt-2">
+            <i class="bi bi-person-plus"></i> Ajouter
+          </button>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

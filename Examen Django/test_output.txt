@@ -1,0 +1,24 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.14.2, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\DELL\Desktop\examm django\Examen Django\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\DELL\Desktop\examm django\Examen Django
+plugins: django-4.12.0
+collecting ... collected 0 items / 1 error
+
+=================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_accounts.py ___________________
+tests\test_accounts.py:4: in <module>
+    User = get_user_model()
+           ^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\contrib\auth\__init__.py:290: in get_user_model
+    return django_apps.get_model(settings.AUTH_USER_MODEL, require_ready=False)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\conf\__init__.py:75: in __getattr__
+    self._setup(name)
+venv\Lib\site-packages\django\conf\__init__.py:55: in _setup
+    raise ImproperlyConfigured(
+E   django.core.exceptions.ImproperlyConfigured: Requested setting AUTH_USER_MODEL, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.
+=========================== short test summary info ===========================
+ERROR tests/test_accounts.py - django.core.exceptions.ImproperlyConfigured: Requested setting AUTH_USER_MODEL, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+============================== 1 error in 1.04s ===============================

@@ -1,0 +1,13 @@
+--- All Tasks in DB ---
+Total tasks count: 3
+Task: legumes, AssignedTo: admin (Étudiant), Status: done, Creator: admin (Étudiant)
+Task: kjuh, AssignedTo: admin (Étudiant), Status: done, Creator: etudiant (Professeur)
+Task: jhjd, AssignedTo: admin (Étudiant), Status: done, Creator: etudiant (Professeur)
+
+--- All Users ---
+User: admin, Role: etudiant, ID: 1
+User: etudiant, Role: professeur, ID: 2
+
+--- Stats for etudiant ---
+Role: professeur, ID: 2
+Calculated stats: {'user_id': 2, 'username': 'etudiant', 'role': 'professeur', 'total_tasks': 0, 'done_tasks': 0, 'on_time_tasks': 0, 'completion_rate': 0, 'on_time_rate': 0, 'prime': 0, 'quarter': None, 'year': None}

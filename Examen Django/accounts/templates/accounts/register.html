@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Inscription — ESMT{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow-sm mt-4">
+      <div class="card-body p-4">
+        <h2 class="text-center mb-4"><i class="bi bi-person-plus text-primary"></i> Inscription</h2>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% for field in form %}
+            <div class="mb-3">
+              <label class="form-label fw-semibold">{{ field.label }}</label>
+              {{ field }}
+              {% if field.errors %}
+                <div class="text-danger small mt-1">{{ field.errors.0 }}</div>
+              {% endif %}
+            </div>
+          {% endfor %}
+          <button type="submit" class="btn btn-primary w-100 mt-2">
+            <i class="bi bi-check-circle"></i> Créer mon compte
+          </button>
+        </form>
+        <hr/>
+        <p class="text-center mb-0">
+          Déjà inscrit ? <a href="{% url 'accounts:login' %}">Se connecter</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

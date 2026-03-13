@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary: #0085ff;
+  --primary-glow: rgba(0, 133, 255, 0.4);
+  --bg-dark: #010609;
+  --bg-card: #0c121e;
+  --bg-nav: rgba(1, 6, 9, 0.8);
+  --text-main: #ffffff;
+  --text-muted: #94a3b8;
+  --border-color: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.navbar {
+  background-color: var(--bg-nav) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem 0;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: var(--text-main) !important;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: var(--text-muted) !important;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--primary) !important;
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.card-header {
+  background: transparent;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 1.5rem;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.card-footer {
+  border-top: 1px solid var(--border-color);
+  padding: 1.25rem 1.5rem;
+}
+
+h2,
+h5,
+.h5 {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  border: none;
+  padding: 0.6rem 1.5rem;
+  font-weight: 600;
+  border-radius: 50px;
+  box-shadow: 0 4px 15px var(--primary-glow);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #0072db;
+  box-shadow: 0 6px 20px var(--primary-glow);
+  transform: scale(1.02);
+}
+
+.btn-outline-primary {
+  color: var(--primary);
+  border-color: var(--primary);
+  border-radius: 50px;
+}
+
+.btn-outline-secondary {
+  color: var(--text-muted);
+  border-color: var(--border-color);
+  border-radius: 50px;
+}
+
+.btn-outline-danger {
+  color: #ff4d4d;
+  border-color: rgba(255, 77, 77, 0.3);
+  border-radius: 50px;
+}
+
+.btn-outline-danger:hover {
+  background-color: #ff4d4d;
+  border-color: #ff4d4d;
+  color: white;
+}
+
+.form-control,
+.form-select {
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: var(--primary);
+  color: var(--text-main);
+  box-shadow: 0 0 0 0.25rem var(--primary-glow);
+}
+
+select,
+.form-select {
+  color: var(--text-main) !important;
+}
+
+select option,
+.form-select option,
+option {
+  color: #000000 !important;
+  background-color: #ffffff !important;
+}
+
+/* For some browsers that need specific targeting for the dropdown */
+select:-internal-list-box option {
+  color: #000000 !important;
+}
+
+.dropdown-menu {
+  background-color: #ffffff !important;
+}
+
+.dropdown-item {
+  color: #000000 !important;
+}
+
+.dropdown-item:hover {
+  background-color: var(--primary);
+  color: #ffffff !important;
+}
+
+.badge {
+  padding: 0.5em 1em;
+  font-weight: 600;
+  border-radius: 6px;
+  letter-spacing: 0.02em;
+}
+
+.bg-warning {
+  background-color: #f59e0b !important;
+  color: #000 !important;
+}
+
+.bg-info {
+  background-color: #0ea5e9 !important;
+  color: #fff !important;
+}
+
+.bg-success {
+  background-color: #10b981 !important;
+  color: #fff !important;
+}
+
+.bg-danger {
+  background-color: #ef4444 !important;
+  color: #fff !important;
+}
+
+.bg-light {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+.bg-light .text-muted {
+  color: #64748b !important;
+}
+
+.form-label {
+  color: var(--text-main);
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.bg-primary {
+  background-color: var(--primary) !important;
+}
+
+.text-primary {
+  color: var(--primary) !important;
+}
+
+.list-group-item {
+  background-color: transparent;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 1.25rem 0;
+}
+
+.progress {
+  background-color: rgba(255, 255, 255, 0.1);
+  height: 8px;
+  border-radius: 4px;
+}
+
+.progress-bar {
+  background-color: var(--primary);
+}
+
+.alert {
+  border-radius: 15px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+}

@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% block title %}Statistiques & Primes{% endblock %}
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-bar-chart-fill text-primary"></i> Statistiques des Professeurs</h2>
+
+<!-- Filtres -->
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <form method="get" class="row g-3 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label">Année</label>
+        <select name="year" class="form-select">
+          <option value="">Toutes les années</option>
+          {% for y in years_choices %}
+          <option value="{{ y.value }}" {% if y.selected %}selected{% endif %}>{{ y.value }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Trimestre</label>
+        <select name="quarter" class="form-select">
+          <option value="">Tous les trimestres</option>
+          {% for q in quarters_choices %}
+          <option value="{{ q.value }}" {% if q.selected %}selected{% endif %}>{{ q.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">
+          <i class="bi bi-search"></i> Filtrer
+        </button>
+      </div>
+      <div class="col-md-2">
+        <a href="{% url 'tasks:stats' %}" class="btn btn-outline-secondary w-100">Réinitialiser</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Cartes résumé -->
+{% if stats_list %}
+<div class="row mb-4">
+  {% for s in stats_list %}
+  <div class="col-md-6 col-lg-4 mb-3">
+    <div class="card h-100 shadow-sm
+      {% if s.prime == 100000 %}border-success
+      {% elif s.prime == 30000 %}border-warning
+      {% else %}border-secondary{% endif %}">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <strong>{{ s.username }}</strong>
+        {% if s.prime == 100000 %}
+        <span class="badge bg-success"><i class="bi bi-trophy"></i> Prime 100K</span>
+        {% elif s.prime == 30000 %}
+        <span class="badge bg-warning text-dark"><i class="bi bi-award"></i> Prime 30K</span>
+        {% else %}
+        <span class="badge bg-secondary">Pas de prime</span>
+        {% endif %}
+      </div>
+      <div class="card-body">
+        <div class="row text-center g-2">
+          <div class="col-4">
+            <div class="bg-light rounded p-2">
+              <div class="fw-bold fs-5">{{ s.total_tasks }}</div>
+              <small class="text-muted">Total</small>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="bg-light rounded p-2">
+              <div class="fw-bold fs-5 text-success">{{ s.done_tasks }}</div>
+              <small class="text-muted">Terminées</small>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="bg-light rounded p-2">
+              <div class="fw-bold fs-5 text-primary">{{ s.on_time_tasks }}</div>
+              <small class="text-muted">À temps</small>
+            </div>
+          </div>
+        </div>
+        <!-- Barre de progression -->
+        <div class="mt-3">
+          <div class="d-flex justify-content-between">
+            <small>Taux à temps</small>
+            <small><strong>{{ s.on_time_rate }}%</strong></small>
+          </div>
+          <div class="progress" style="height:10px">
+            <div class="progress-bar
+              {% if s.on_time_rate == 100 %}bg-success
+              {% elif s.on_time_rate >= 90 %}bg-warning
+              {% else %}bg-danger{% endif %}" style="width:{{ s.on_time_rate }}%"></div>
+          </div>
+        </div>
+        {% if s.prime > 0 %}
+        <div
+          class="alert {% if s.prime == 100000 %}alert-success{% else %}alert-warning{% endif %} mt-3 mb-0 text-center py-2">
+          <i class="bi bi-cash-coin"></i>
+          Prime : <strong>{{ s.prime|floatformat:0 }} FCFA</strong>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5 text-muted">
+  <i class="bi bi-person-x" style="font-size:3rem"></i>
+  <p class="mt-2">Aucun professeur trouvé.</p>
+</div>
+{% endif %}
+{% endblock %}
